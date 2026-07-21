@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Ledger — Sign in</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-mark">
+      <div class="glyph">T</div>
+      <div class="wordmark">Task <span>Ledger</span></div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="login-view">
+      <h1>Welcome back</h1>
+      <p class="auth-sub">Sign in to keep your ledger up to date.</p>
+
+      <div class="form-error" id="login-error"></div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-submit">Sign in</button>
+      </form>
+
+      <div class="auth-switch">
+        New here? <button type="button" id="show-register">Create an account</button>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="register-view" style="display:none;">
+      <h1>Create your account</h1>
+      <p class="auth-sub">Start tracking your work in the ledger.</p>
+
+      <div class="form-error" id="register-error"></div>
+
+      <form id="register-form">
+        <div class="field">
+          <label for="register-name">Full name</label>
+          <input type="text" id="register-name" placeholder="Asha Verma" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="register-email">Email</label>
+          <input type="email" id="register-email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" placeholder="At least 6 characters" required autocomplete="new-password" minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary" id="register-submit">Create account</button>
+      </form>
+
+      <div class="auth-switch">
+        Already have an account? <button type="button" id="show-login">Sign in</button>
+      </div>
+    </div>
+
+    <p class="form-hint">Your session is stored locally as a signed token — nobody but this browser holds it.</p>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="/css/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-mark small">AD</div>
+      <nav>
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="departments" id="navDepartments">Departments</button>
+        <button class="nav-item" data-view="team" id="navTeam">Team</button>
+        <button class="nav-item" data-view="users" id="navUsers">User Management</button>
+        <button class="nav-item" data-view="activity" id="navActivity">Activity Log</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="viewTitle">Overview</h2>
+          <p class="muted" id="scopeLabel">—</p>
+        </div>
+        <div class="user-chip">
+          <span id="userName">—</span>
+          <span id="userRole" class="role"></span>
+        </div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section id="view-overview" class="view active">
+        <div class="cards" id="summaryCards"></div>
+        <div class="panel">
+          <h3>Revenue Trend</h3>
+          <canvas id="revenueChart" height="90"></canvas>
+        </div>
+      </section>
+
+      <!-- DEPARTMENTS (admin/manager) -->
+      <section id="view-departments" class="view">
+        <div class="panel">
+          <h3>Department Breakdown</h3>
+          <canvas id="deptChart" height="100"></canvas>
+        </div>
+        <div class="panel">
+          <table class="data-table" id="deptTable">
+            <thead><tr><th>Department</th><th>Revenue</th><th>Visits</th><th>Headcount</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TEAM (admin/manager, read only) -->
+      <section id="view-team" class="view">
+        <div class="panel">
+          <h3>Team Members</h3>
+          <table class="data-table" id="teamTable">
+            <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Department</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- USER MANAGEMENT (admin only) -->
+      <section id="view-users" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>All Users</h3>
+            <button id="addUserBtn">+ Add User</button>
+          </div>
+          <table class="data-table" id="usersTable">
+            <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Department</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="modal-backdrop" id="userModalBackdrop">
+          <div class="modal">
+            <h3>Add User</h3>
+            <form id="userForm">
+              <label>Name</label>
+              <input name="name" required />
+              <label>Username</label>
+              <input name="username" required />
+              <label>Password</label>
+              <input name="password" type="password" required minlength="8" />
+              <label>Role</label>
+              <select name="role" required>
+                <option value="admin">admin</option>
+                <option value="manager">manager</option>
+                <option value="user" selected>user</option>
+              </select>
+              <label>Department</label>
+              <select name="department" required>
+                <option>Sales</option>
+                <option>Engineering</option>
+                <option>Marketing</option>
+                <option>Support</option>
+              </select>
+              <p id="userFormError" class="error-msg"></p>
+              <div class="modal-actions">
+                <button type="button" id="cancelUserBtn">Cancel</button>
+                <button type="submit">Create</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVITY LOG (admin only) -->
+      <section id="view-activity" class="view">
+        <div class="panel">
+          <h3>Recent Activity</h3>
+          <ul class="activity-list" id="activityList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

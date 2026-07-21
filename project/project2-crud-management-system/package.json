@@ -1,0 +1,22 @@
+{
+  "name": "project2-crud-management-system",
+  "version": "1.0.0",
+  "description": "CRUD Management System with frontend + backend integration, user authentication, and REST APIs",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node config/seed.js"
+  },
+  "keywords": ["express", "sqlite", "crud", "rest-api", "jwt", "authentication", "fullstack"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5"
+  }
+}

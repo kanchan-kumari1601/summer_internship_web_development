@@ -1,0 +1,22 @@
+{
+  "name": "project9-database-backend",
+  "version": "1.0.0",
+  "description": "Database-Driven Backend - Store & retrieve data with full CRUD operations",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node config/seed.js"
+  },
+  "keywords": ["express", "sqlite", "crud", "rest-api", "backend"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5"
+  }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Project 10 — Auth Demo</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>🔐 Project 10: Auth Demo</h1>
+    <p class="sub">Register or log in against the secure Express API.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login">Login</button>
+      <button class="tab-btn" data-tab="register">Register</button>
+      <button class="tab-btn" data-tab="dashboard">Dashboard</button>
+    </div>
+
+    <section id="login" class="tab-panel active">
+      <h2>Login</h2>
+      <form id="login-form">
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" required /></label>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+
+    <section id="register" class="tab-panel">
+      <h2>Register</h2>
+      <form id="register-form">
+        <label>Name <input type="text" name="name" required /></label>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" minlength="8" required /></label>
+        <button type="submit">Create account</button>
+      </form>
+    </section>
+
+    <section id="dashboard" class="tab-panel">
+      <h2>Dashboard</h2>
+      <div id="dashboard-content">
+        <p>Not logged in.</p>
+      </div>
+      <button id="logout-btn" style="display:none;">Log out</button>
+    </section>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

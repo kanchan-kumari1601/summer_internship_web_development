@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Project 3 — Shop &amp; Bookings</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🛍️ ShopBook</div>
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="products">Products</button>
+      <button class="nav-btn" data-tab="cart">Cart <span id="cart-count" class="badge">0</span></button>
+      <button class="nav-btn" data-tab="orders">Orders</button>
+      <button class="nav-btn" data-tab="admin" id="admin-nav-btn" style="display:none;">Admin</button>
+      <button class="nav-btn" data-tab="account">Account</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- PRODUCTS -->
+    <section id="products" class="tab-panel active">
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="Search products or services…" />
+        <select id="category-filter">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <div id="product-grid" class="grid"></div>
+    </section>
+
+    <!-- CART -->
+    <section id="cart" class="tab-panel">
+      <h2>Your Cart</h2>
+      <div id="cart-list" class="list"></div>
+      <div class="cart-summary">
+        <div>Total: <strong id="cart-total">$0.00</strong></div>
+        <button id="checkout-btn">Checkout</button>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="orders" class="tab-panel">
+      <h2>Your Orders</h2>
+      <div id="orders-list" class="list"></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="admin" class="tab-panel">
+      <h2>Admin Panel</h2>
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" data-admin-tab="admin-products">Manage Products</button>
+        <button class="admin-tab-btn" data-admin-tab="admin-orders">All Orders</button>
+      </div>
+
+      <div id="admin-products" class="admin-panel active">
+        <form id="product-form" class="product-form">
+          <h3>Add / Edit Product</h3>
+          <input type="hidden" name="id" />
+          <input type="text" name="name" placeholder="Name" required />
+          <textarea name="description" placeholder="Description"></textarea>
+          <input type="number" name="price" placeholder="Price" step="0.01" min="0" required />
+          <input type="number" name="stock" placeholder="Stock" min="0" required />
+          <input type="text" name="category" placeholder="Category (e.g. electronics, services)" />
+          <input type="url" name="imageUrl" placeholder="Image URL" />
+          <div class="form-actions">
+            <button type="submit">Save Product</button>
+            <button type="button" id="cancel-edit-btn" style="display:none;">Cancel Edit</button>
+          </div>
+        </form>
+        <div id="admin-product-list" class="list"></div>
+      </div>
+
+      <div id="admin-orders" class="admin-panel">
+        <div id="admin-orders-list" class="list"></div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT (login/register/profile) -->
+    <section id="account" class="tab-panel">
+      <div id="logged-out-view">
+        <div class="account-tabs">
+          <button class="account-tab-btn active" data-account-tab="login">Login</button>
+          <button class="account-tab-btn" data-account-tab="register">Register</button>
+        </div>
+        <form id="login-form" class="account-panel active">
+          <label>Email <input type="email" name="email" required /></label>
+          <label>Password <input type="password" name="password" required /></label>
+          <button type="submit">Log in</button>
+        </form>
+        <form id="register-form" class="account-panel">
+          <label>Name <input type="text" name="name" required /></label>
+          <label>Email <input type="email" name="email" required /></label>
+          <label>Password <input type="password" name="password" minlength="8" required /></label>
+          <button type="submit">Create account</button>
+        </form>
+      </div>
+      <div id="logged-in-view" style="display:none;">
+        <p><strong>Name:</strong> <span id="account-name"></span></p>
+        <p><strong>Email:</strong> <span id="account-email"></span></p>
+        <p><strong>Role:</strong> <span id="account-role"></span></p>
+        <button id="logout-btn">Log out</button>
+      </div>
+    </section>
+
+    <div id="status" class="status"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "fathom-field-backend",
+  "version": "1.0.0",
+  "description": "A dependency-free Node.js backend server with multiple routes for a tasks and product catalog API.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

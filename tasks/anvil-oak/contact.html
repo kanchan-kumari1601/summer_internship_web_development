@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Get a Quote | Anvil &amp; Oak Woodworks</title>
+  <meta name="description" content="Request a quote from Anvil & Oak Woodworks. Tell us about your project and we'll reply within two business days.">
+  <link rel="canonical" href="https://www.anvilandoak.example/contact.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact | Anvil & Oak Woodworks">
+  <meta property="og:description" content="Request a quote or ask a question — we reply within two business days.">
+  <meta property="og:url" content="https://www.anvilandoak.example/contact.html">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23241C14'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23A9812D' font-family='Georgia,serif'%3EA%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span>Anvil &amp; Oak</span><span class="mark">WOODWORKS</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" style="padding-block: var(--space-4);">
+      <div class="container" style="grid-template-columns: 1fr; max-width: 50rem;">
+        <div>
+          <span class="eyebrow">Get in touch</span>
+          <h1>Tell us about the piece you have in mind.</h1>
+          <p>Fill in as much detail as you can — room dimensions, wood preference, budget range — and we'll get back to you within two business days.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="dovetail on-paper" role="presentation"></div>
+
+    <section>
+      <div class="container" style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-4);">
+
+        <div class="form-wrap">
+          <h2>Request a quote</h2>
+
+          <div class="form-status" role="status" aria-live="polite"></div>
+
+          <form data-validate novalidate action="#" method="post">
+
+            <div class="field">
+              <label for="full-name">Full name</label>
+              <input
+                type="text"
+                id="full-name"
+                name="full-name"
+                required
+                minlength="2"
+                autocomplete="name"
+                aria-describedby="full-name-error">
+              <span class="error-message" id="full-name-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+                aria-describedby="email-error">
+              <span class="error-message" id="email-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <span class="hint" id="phone-hint">Optional — only if you'd rather talk than email.</span>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                aria-describedby="phone-hint phone-error">
+              <span class="error-message" id="phone-error" role="alert"></span>
+            </div>
+
+            <fieldset>
+              <legend>What are you looking for?</legend>
+              <div class="radio-row">
+                <input type="radio" id="project-furniture" name="project-type" value="furniture" required>
+                <label for="project-furniture">Custom furniture</label>
+              </div>
+              <div class="radio-row">
+                <input type="radio" id="project-cabinetry" name="project-type" value="cabinetry">
+                <label for="project-cabinetry">Cabinetry / built-ins</label>
+              </div>
+              <div class="radio-row">
+                <input type="radio" id="project-restoration" name="project-type" value="restoration">
+                <label for="project-restoration">Repair / restoration</label>
+              </div>
+              <span class="error-message" id="project-type-error" role="alert"></span>
+            </fieldset>
+
+            <div class="field">
+              <label for="budget">Estimated budget</label>
+              <select id="budget" name="budget" required aria-describedby="budget-error">
+                <option value="">Select a range</option>
+                <option value="under-1000">Under $1,000</option>
+                <option value="1000-3000">$1,000 – $3,000</option>
+                <option value="3000-8000">$3,000 – $8,000</option>
+                <option value="8000-plus">$8,000+</option>
+              </select>
+              <span class="error-message" id="budget-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="message">Project details</label>
+              <span class="hint" id="message-hint">Room dimensions, preferred wood, timeline — whatever you've got.</span>
+              <textarea
+                id="message"
+                name="message"
+                required
+                minlength="20"
+                maxlength="800"
+                data-counter="message-count"
+                aria-describedby="message-hint message-error"></textarea>
+              <span class="char-count" id="message-count">0 / 800</span>
+              <span class="error-message" id="message-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <div class="checkbox-row">
+                <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+                <label for="consent">I agree to be contacted about this request.</label>
+              </div>
+              <span class="error-message" id="consent-error" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send request</button>
+          </form>
+        </div>
+
+        <aside>
+          <div class="card">
+            <span class="spec">VISIT THE SHOP</span>
+            <h3>Anvil &amp; Oak Woodworks</h3>
+            <address>
+              118 Millwright Lane<br>
+              Asheville, NC 28801
+            </address>
+            <p><a href="tel:+15552014487">(555) 201-4487</a><br>
+            <a href="mailto:studio@anvilandoak.example">studio@anvilandoak.example</a></p>
+            <p>Tue–Sat, 9am–5pm. Shop tours by appointment.</p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Anvil &amp; Oak Woodworks</h2>
+          <address>
+            118 Millwright Lane<br>
+            Asheville, NC 28801<br>
+            <a href="tel:+15552014487">(555) 201-4487</a><br>
+            <a href="mailto:studio@anvilandoak.example">studio@anvilandoak.example</a>
+          </address>
+        </div>
+        <nav aria-label="Footer">
+          <h2>Site</h2>
+          <ul style="list-style:none; padding:0; margin:0;">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Shop hours</h2>
+          <p>Tue–Sat, 9am–5pm<br>Closed Sunday &amp; Monday</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Anvil &amp; Oak Woodworks. All rights reserved.</p>
+        <p>Built with semantic HTML, hand-cut CSS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

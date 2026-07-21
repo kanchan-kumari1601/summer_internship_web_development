@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridgeline 50K — Trail Permit Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F4EFE3;
+    --paper-2: #ECE4D2;
+    --ink: #1F2E22;
+    --forest: #2E4A34;
+    --forest-deep: #1B2E1F;
+    --alpine: #2B5876;
+    --marker: #C99A2E;
+    --danger: #A63A2E;
+    --line: rgba(31,46,34,0.18);
+    --radius: 3px;
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Topographic contour background, signature element */
+  .contours{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .wrap{
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+
+  header{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 18px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand-mark{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--forest);
+  }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.02;
+    margin: 6px 0 0;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--forest);
+    text-align: right;
+  }
+
+  .subtitle span{ display:block; }
+
+  .grid{
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px){
+    .grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ---- FORM CARD ---- */
+  .card{
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+  }
+
+  .field-group{
+    margin-bottom: 22px;
+  }
+
+  .field-row{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  @media (max-width: 520px){
+    .field-row{ grid-template-columns: 1fr; }
+  }
+
+  label{
+    display:block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest-deep);
+    margin-bottom: 7px;
+  }
+
+  label .req{ color: var(--danger); }
+
+  input, select{
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    padding: 11px 12px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  input:focus, select:focus{
+    outline: none;
+    border-color: var(--alpine);
+    background: #fff;
+  }
+
+  input.valid{ border-color: var(--forest); }
+  input.invalid{ border-color: var(--danger); }
+
+  .hint{
+    font-size: 12px;
+    margin-top: 6px;
+    min-height: 16px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .hint.error{ color: var(--danger); }
+  .hint.ok{ color: var(--forest); }
+  .hint.neutral{ color: rgba(31,46,34,0.55); }
+
+  .strength-meter{
+    display:flex;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .strength-meter i{
+    flex:1;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    transition: background 0.2s ease;
+  }
+
+  fieldset{
+    border: none;
+    padding: 0;
+    margin: 0 0 22px;
+  }
+
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .chip{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    cursor: pointer;
+    background: var(--paper);
+    user-select: none;
+    transition: all 0.15s ease;
+  }
+
+  .chip:hover{ border-color: var(--forest); }
+
+  .chip.selected{
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--paper);
+  }
+
+  .toggle-row{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .toggle-row:last-child{ border-bottom: 1px solid var(--line); }
+
+  .toggle-label{
+    font-size: 14px;
+  }
+
+  .toggle-label small{
+    display:block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(31,46,34,0.55);
+    margin-top: 2px;
+  }
+
+  .switch{
+    width: 42px;
+    height: 24px;
+    background: var(--line);
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+
+  .switch.on{ background: var(--forest); }
+
+  .switch::after{
+    content:'';
+    position:absolute;
+    top: 3px; left: 3px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s ease;
+  }
+
+  .switch.on::after{ transform: translateX(18px); }
+
+  .submit-btn{
+    width: 100%;
+    padding: 15px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    background: var(--forest-deep);
+    color: var(--paper);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  .submit-btn:hover:not(:disabled){ background: var(--forest); }
+  .submit-btn:active:not(:disabled){ transform: scale(0.99); }
+
+  .submit-btn:disabled{
+    background: var(--line);
+    color: rgba(31,46,34,0.4);
+    cursor: not-allowed;
+  }
+
+  .form-status{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin-top: 12px;
+    text-align: center;
+    min-height: 16px;
+    color: var(--forest);
+  }
+
+  /* ---- PERMIT CARD (live DOM updates) ---- */
+  .permit{
+    position: sticky;
+    top: 24px;
+    background: var(--paper);
+    border: 2px solid var(--forest-deep);
+    border-radius: var(--radius);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .permit-head{
+    background: var(--forest-deep);
+    color: var(--paper);
+    padding: 16px 22px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+  }
+
+  .permit-head span{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  #permit-num{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--marker);
+  }
+
+  .permit-body{
+    padding: 22px;
+  }
+
+  #permit-name{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    margin: 0 0 4px;
+    min-height: 32px;
+    color: var(--forest-deep);
+  }
+
+  #permit-name.placeholder{ color: rgba(31,46,34,0.3); font-style: italic; font-weight: 400; font-size: 18px; }
+
+  .permit-meta{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: rgba(31,46,34,0.6);
+    margin-bottom: 18px;
+  }
+
+  .permit-line{
+    display:flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13px;
+  }
+
+  .permit-line dt{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest);
+  }
+
+  .permit-line dd{ margin:0; text-align:right; font-weight: 500; }
+  .permit-line dd.empty{ color: rgba(31,46,34,0.3); font-weight: 400; }
+
+  .permit-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top: 4px;
+  }
+
+  .permit-tags span{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 10px;
+  }
+
+  .completion-track{
+    margin-top: 20px;
+  }
+
+  .completion-track .bar{
+    height: 6px;
+    background: var(--paper-2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .completion-track .fill{
+    height:100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--alpine), var(--forest));
+    transition: width 0.3s ease;
+  }
+
+  .completion-track .pct{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--forest);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  .stamp{
+    position: absolute;
+    top: 100px;
+    right: -30px;
+    width: 130px;
+    height: 130px;
+    border: 4px solid var(--marker);
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform: rotate(18deg) scale(0);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), opacity 0.3s ease;
+    background: rgba(244,239,227,0.9);
+  }
+
+  .stamp.show{ transform: rotate(18deg) scale(1); opacity: 1; }
+
+  .stamp-inner{
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--marker);
+    text-align:center;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+  }
+
+  .permit-wrap{ position: relative; }
+
+  /* Live activity log — event-driven interactions */
+  .log-card{
+    margin-top: 24px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+  }
+
+  .log-card h3{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--forest);
+    margin: 0 0 10px;
+  }
+
+  #log-list{
+    list-style:none;
+    margin:0; padding:0;
+    max-height: 140px;
+    overflow-y: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+  }
+
+  #log-list li{
+    padding: 5px 0;
+    border-bottom: 1px solid var(--line);
+    color: rgba(31,46,34,0.65);
+    display:flex;
+    gap: 8px;
+  }
+
+  #log-list li:last-child{ border-bottom:none; }
+  #log-list li .t{ color: var(--alpine); flex-shrink:0; }
+  #log-list .empty{ color: rgba(31,46,34,0.35); font-style: italic; }
+
+  ::-webkit-scrollbar{ width:6px; }
+  ::-webkit-scrollbar-thumb{ background: var(--line); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<svg class="contours" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#2E4A34" stroke-width="1.1">
+    <path d="M -100 850 Q 200 750 400 830 T 900 780 T 1300 850" />
+    <path d="M -100 900 Q 220 810 430 880 T 920 830 T 1300 900" />
+    <path d="M -100 950 Q 240 870 460 930 T 940 880 T 1300 950" />
+    <path d="M -100 1000 Q 260 930 490 980 T 960 930 T 1300 1000" />
+    <path d="M -100 1050 Q 280 990 520 1030 T 980 980 T 1300 1050" />
+    <path d="M -100 1100 Q 300 1050 550 1080 T 1000 1030 T 1300 1100" />
+    <path d="M -150 100 Q 100 40 300 90 T 700 60 T 1300 110" />
+    <path d="M -150 140 Q 120 90 320 130 T 720 100 T 1300 150" />
+    <path d="M -150 180 Q 140 140 340 170 T 740 140 T 1300 190" />
+  </g>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand-mark">Basin &amp; Ridge Trail Alliance</div>
+      <h1>Ridgeline 50K</h1>
+    </div>
+    <div class="subtitle">
+      <span>Permit Registration</span>
+      <span id="today-date">—</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- FORM -->
+    <div class="card">
+      <form id="reg-form" novalidate>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="first-name">First name <span class="req">*</span></label>
+            <input type="text" id="first-name" name="firstName" autocomplete="given-name">
+            <div class="hint neutral" id="first-name-hint"></div>
+          </div>
+          <div class="field-group">
+            <label for="last-name">Last name <span class="req">*</span></label>
+            <input type="text" id="last-name" name="lastName" autocomplete="family-name">
+            <div class="hint neutral" id="last-name-hint"></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="text" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+          <div class="hint neutral" id="email-hint">We'll send your bib confirmation here.</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="birthdate">Date of birth <span class="req">*</span></label>
+            <input type="date" id="birthdate" name="birthdate">
+            <div class="hint neutral" id="birthdate-hint">Runners must be 18+ on race day.</div>
+          </div>
+          <div class="field-group">
+            <label for="emergency-phone">Emergency contact phone <span class="req">*</span></label>
+            <input type="tel" id="emergency-phone" name="phone" placeholder="(555) 123-4567">
+            <div class="hint neutral" id="phone-hint"></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Create permit password <span class="req">*</span></label>
+          <input type="password" id="password" name="password" placeholder="Used to manage your entry later">
+          <div class="strength-meter">
+            <i id="s1"></i><i id="s2"></i><i id="s3"></i><i id="s4"></i>
+          </div>
+          <div class="hint neutral" id="password-hint">At least 8 characters, with a number.</div>
+        </div>
+
+        <fieldset>
+          <label>Distance <span class="req">*</span></label>
+          <div class="chip-row" id="distance-chips">
+            <div class="chip" data-value="10K">10K — Foothills</div>
+            <div class="chip" data-value="25K">25K — Ridge Loop</div>
+            <div class="chip" data-value="50K">50K — Full Traverse</div>
+          </div>
+          <div class="hint neutral" id="distance-hint"></div>
+        </fieldset>
+
+        <fieldset>
+          <label>Experience level</label>
+          <select id="experience" name="experience">
+            <option value="">Select one</option>
+            <option value="First 50K">This is my first ultra</option>
+            <option value="1-3 completed">1–3 ultras completed</option>
+            <option value="4+ completed">4+ ultras completed</option>
+          </select>
+        </fieldset>
+
+        <div class="toggle-row">
+          <div class="toggle-label">
+            Crew &amp; pacer access
+            <small>Allow one support person at aid stations</small>
+          </div>
+          <div class="switch" id="crew-toggle" data-on="false"></div>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-label">
+            Waitlist if distance sells out
+            <small>We'll notify you by email first</small>
+          </div>
+          <div class="switch" id="waitlist-toggle" data-on="false"></div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn" disabled>Submit registration</button>
+        <div class="form-status" id="form-status"></div>
+      </form>
+    </div>
+
+    <!-- LIVE PERMIT PREVIEW -->
+    <div>
+      <div class="permit-wrap">
+        <div class="permit">
+          <div class="permit-head">
+            <span>Trail Permit — Preview</span>
+            <span id="permit-num">NO. PENDING</span>
+          </div>
+          <div class="permit-body">
+            <div id="permit-name" class="placeholder">Awaiting runner details…</div>
+            <div class="permit-meta" id="permit-meta">Ridgeline 50K · Basin &amp; Ridge Trail Alliance</div>
+
+            <dl style="margin:0;">
+              <div class="permit-line">
+                <dt>Distance</dt>
+                <dd class="empty" id="p-distance">not selected</dd>
+              </div>
+              <div class="permit-line">
+                <dt>Email</dt>
+                <dd class="empty" id="p-email">not provided</dd>
+              </div>
+              <div class="permit-line">
+                <dt>Emergency contact</dt>
+                <dd class="empty" id="p-phone">not provided</dd>
+              </div>
+              <div class="permit-line">
+                <dt>Experience</dt>
+                <dd class="empty" id="p-experience">not provided</dd>
+              </div>
+            </dl>
+
+            <div class="permit-tags" id="p-tags"></div>
+
+            <div class="completion-track">
+              <div class="bar"><div class="fill" id="completion-fill"></div></div>
+              <div class="pct" id="completion-pct">0% complete</div>
+            </div>
+          </div>
+        </div>
+        <div class="stamp" id="valid-stamp">
+          <div class="stamp-inner">PERMIT<br>READY</div>
+        </div>
+      </div>
+
+      <div class="log-card">
+        <h3>Field activity</h3>
+        <ul id="log-list"><li class="empty">Interactions will appear here as you fill the form…</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const form = document.getElementById('reg-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const formStatus = document.getElementById('form-status');
+
+  const fields = {
+    firstName: document.getElementById('first-name'),
+    lastName: document.getElementById('last-name'),
+    email: document.getElementById('email'),
+    birthdate: document.getElementById('birthdate'),
+    phone: document.getElementById('emergency-phone'),
+    password: document.getElementById('password'),
+    experience: document.getElementById('experience'),
+  };
+
+  const state = {
+    firstName: '', lastName: '', email: '', birthdate: '',
+    phone: '', password: '', distance: '', experience: '',
+    crew: false, waitlist: false,
+    valid: { firstName:false, lastName:false, email:false, birthdate:false, phone:false, password:false, distance:false }
+  };
+
+  // ---- date in header ----
+  document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+
+  // ---- activity log (event-driven) ----
+  const logList = document.getElementById('log-list');
+  let logCount = 0;
+  function log(msg){
+    if (logCount === 0) logList.innerHTML = '';
+    const li = document.createElement('li');
+    const time = new Date().toLocaleTimeString('en-US', { hour12:false });
+    li.innerHTML = '<span class="t">' + time + '</span><span>' + msg + '</span>';
+    logList.prepend(li);
+    logCount++;
+    if (logList.children.length > 12) logList.removeChild(logList.lastChild);
+  }
+
+  function setHint(id, msg, kind){
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.className = 'hint ' + kind;
+  }
+
+  function markField(input, ok){
+    input.classList.toggle('valid', ok === true);
+    input.classList.toggle('invalid', ok === false);
+  }
+
+  // ---- validators ----
+  function validateName(value, label){
+    if (!value.trim()) return { ok:false, msg:'' };
+    if (value.trim().length < 2) return { ok:false, msg: label + ' is too short' };
+    if (!/^[a-zA-Z\-' ]+$/.test(value)) return { ok:false, msg:'Letters only, please' };
+    return { ok:true, msg: 'Looks good' };
+  }
+
+  function validateEmail(value){
+    if (!value.trim()) return { ok:false, msg:'' };
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(value) ? { ok:true, msg:'Valid email' } : { ok:false, msg:'Enter a valid email address' };
+  }
+
+  function validateBirthdate(value){
+    if (!value) return { ok:false, msg:'' };
+    const dob = new Date(value);
+    const age = (Date.now() - dob.getTime()) / (1000*60*60*24*365.25);
+    if (age < 18) return { ok:false, msg:'Must be 18+ on race day' };
+    if (age > 100) return { ok:false, msg:'Check the year entered' };
+    return { ok:true, msg: 'Age ' + Math.floor(age) + ' — eligible' };
+  }
+
+  function validatePhone(value){
+    if (!value.trim()) return { ok:false, msg:'' };
+    const digits = value.replace(/\D/g,'');
+    if (digits.length < 10) return { ok:false, msg:'Enter a 10-digit phone number' };
+    return { ok:true, msg:'Valid number' };
+  }
+
+  function validatePassword(value){
+    if (!value) return { ok:false, msg:'', strength:0 };
+    let strength = 0;
+    if (value.length >= 8) strength++;
+    if (/[0-9]/.test(value)) strength++;
+    if (/[A-Z]/.test(value)) strength++;
+    if (/[^A-Za-z0-9]/.test(value)) strength++;
+    const ok = value.length >= 8 && /[0-9]/.test(value);
+    const labels = ['Too weak','Weak','Okay','Strong','Very strong'];
+    return { ok, msg: ok ? labels[strength] + ' password' : 'At least 8 characters, with a number', strength };
+  }
+
+  function updateStrengthMeter(strength){
+    const bars = ['s1','s2','s3','s4'].map(id => document.getElementById(id));
+    const colors = ['#A63A2E','#C99A2E','#2B5876','#2E4A34'];
+    bars.forEach((bar, i) => {
+      bar.style.background = i < strength ? colors[Math.min(strength,4)-1] : 'var(--line)';
+    });
+  }
+
+  // ---- field wiring ----
+  fields.firstName.addEventListener('input', e => {
+    state.firstName = e.target.value;
+    const r = validateName(e.target.value, 'First name');
+    state.valid.firstName = r.ok;
+    markField(e.target, e.target.value ? r.ok : null);
+    setHint('first-name-hint', r.msg, r.ok ? 'ok' : 'error');
+    renderPermit();
+  });
+
+  fields.lastName.addEventListener('input', e => {
+    state.lastName = e.target.value;
+    const r = validateName(e.target.value, 'Last name');
+    state.valid.lastName = r.ok;
+    markField(e.target, e.target.value ? r.ok : null);
+    setHint('last-name-hint', r.msg, r.ok ? 'ok' : 'error');
+    renderPermit();
+  });
+
+  fields.email.addEventListener('input', e => {
+    state.email = e.target.value;
+    const r = validateEmail(e.target.value);
+    state.valid.email = r.ok;
+    markField(e.target, e.target.value ? r.ok : null);
+    setHint('email-hint', r.msg || "We'll send your bib confirmation here.", r.ok ? 'ok' : (e.target.value ? 'error' : 'neutral'));
+    renderPermit();
+  });
+
+  fields.email.addEventListener('blur', () => { if (state.email) log('Email field checked'); });
+
+  fields.birthdate.addEventListener('change', e => {
+    state.birthdate = e.target.value;
+    const r = validateBirthdate(e.target.value);
+    state.valid.birthdate = r.ok;
+    markField(e.target, e.target.value ? r.ok : null);
+    setHint('birthdate-hint', r.msg || 'Runners must be 18+ on race day.', r.ok ? 'ok' : (e.target.value ? 'error' : 'neutral'));
+    log('Birthdate set');
+    renderPermit();
+  });
+
+  fields.phone.addEventListener('input', e => {
+    state.phone = e.target.value;
+    const r = validatePhone(e.target.value);
+    state.valid.phone = r.ok;
+    markField(e.target, e.target.value ? r.ok : null);
+    setHint('phone-hint', r.msg, r.ok ? 'ok' : 'error');
+    renderPermit();
+  });
+
+  fields.password.addEventListener('input', e => {
+    state.password = e.target.value;
+    const r = validatePassword(e.target.value);
+    state.valid.password = r.ok;
+    markField(e.target, e.target.value ? r.ok : null);
+    setHint('password-hint', r.msg, r.ok ? 'ok' : (e.target.value ? 'error' : 'neutral'));
+    updateStrengthMeter(r.strength || 0);
+    renderPermit();
+  });
+
+  fields.experience.addEventListener('change', e => {
+    state.experience = e.target.value;
+    if (e.target.value) log('Experience level: ' + e.target.value);
+    renderPermit();
+  });
+
+  // ---- distance chips ----
+  document.querySelectorAll('#distance-chips .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#distance-chips .chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      state.distance = chip.dataset.value;
+      state.valid.distance = true;
+      setHint('distance-hint', 'Selected: ' + chip.textContent, 'ok');
+      log('Distance selected: ' + chip.dataset.value);
+      renderPermit();
+    });
+  });
+
+  // ---- toggles ----
+  function wireToggle(id, key, onLabel, offLabel){
+    const el = document.getElementById(id);
+    el.addEventListener('click', () => {
+      const on = el.dataset.on !== 'true';
+      el.dataset.on = String(on);
+      el.classList.toggle('on', on);
+      state[key] = on;
+      log((on ? onLabel : offLabel));
+      renderPermit();
+    });
+  }
+  wireToggle('crew-toggle', 'crew', 'Crew access enabled', 'Crew access disabled');
+  wireToggle('waitlist-toggle', 'waitlist', 'Waitlist opt-in enabled', 'Waitlist opt-in disabled');
+
+  // ---- live permit + completion (DOM updates) ----
+  const permitName = document.getElementById('permit-name');
+  const permitMeta = document.getElementById('permit-meta');
+  const pDistance = document.getElementById('p-distance');
+  const pEmail = document.getElementById('p-email');
+  const pPhone = document.getElementById('p-phone');
+  const pExperience = document.getElementById('p-experience');
+  const pTags = document.getElementById('p-tags');
+  const fill = document.getElementById('completion-fill');
+  const pct = document.getElementById('completion-pct');
+  const stamp = document.getElementById('valid-stamp');
+  const permitNum = document.getElementById('permit-num');
+
+  function renderPermit(){
+    const full = (state.firstName + ' ' + state.lastName).trim();
+    if (full){
+      permitName.textContent = full;
+      permitName.classList.remove('placeholder');
+    } else {
+      permitName.textContent = 'Awaiting runner details…';
+      permitName.classList.add('placeholder');
+    }
+
+    pDistance.textContent = state.distance || 'not selected';
+    pDistance.classList.toggle('empty', !state.distance);
+
+    pEmail.textContent = state.email || 'not provided';
+    pEmail.classList.toggle('empty', !state.email);
+
+    pPhone.textContent = state.phone || 'not provided';
+    pPhone.classList.toggle('empty', !state.phone);
+
+    pExperience.textContent = state.experience || 'not provided';
+    pExperience.classList.toggle('empty', !state.experience);
+
+    pTags.innerHTML = '';
+    if (state.crew) pTags.innerHTML += '<span>+ Crew access</span>';
+    if (state.waitlist) pTags.innerHTML += '<span>+ Waitlist opt-in</span>';
+
+    const requiredKeys = ['firstName','lastName','email','birthdate','phone','password','distance'];
+    const doneCount = requiredKeys.filter(k => state.valid[k]).length;
+    const percent = Math.round((doneCount / requiredKeys.length) * 100);
+    fill.style.width = percent + '%';
+    pct.textContent = percent + '% complete';
+
+    const allValid = doneCount === requiredKeys.length;
+    submitBtn.disabled = !allValid;
+    stamp.classList.toggle('show', allValid);
+
+    if (allValid){
+      permitNum.textContent = 'NO. RL-' + (2000 + (state.firstName.length + state.lastName.length) * 7 % 900);
+    } else {
+      permitNum.textContent = 'NO. PENDING';
+    }
+  }
+
+  // ---- submit ----
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (submitBtn.disabled) return;
+    formStatus.textContent = '✓ Registration captured — permit ' + permitNum.textContent + ' issued.';
+    formStatus.style.color = 'var(--forest)';
+    log('Registration submitted');
+    submitBtn.textContent = 'Registered';
+    submitBtn.disabled = true;
+  });
+
+  renderPermit();
+})();
+</script>
+
+</body>
+</html>

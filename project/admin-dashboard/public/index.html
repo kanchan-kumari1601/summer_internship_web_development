@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard — Sign In</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-mark">AD</div>
+      <h1>Admin Dashboard</h1>
+      <p class="muted">Sign in to continue</p>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required />
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required />
+
+      <button type="submit" id="loginBtn">Sign In</button>
+      <p id="errorMsg" class="error-msg" role="alert"></p>
+    </form>
+
+    <div class="demo-accounts">
+      <p class="muted small">Demo accounts (role-based access)</p>
+      <table>
+        <tr><td><code>admin</code></td><td><code>Admin@123</code></td><td class="role admin">admin</td></tr>
+        <tr><td><code>jsmith</code></td><td><code>Manager@123</code></td><td class="role manager">manager</td></tr>
+        <tr><td><code>user1</code></td><td><code>User@123</code></td><td class="role user">user</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
